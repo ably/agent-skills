@@ -66,7 +66,7 @@ After generating code, verify these common-mistake patterns:
 - [ ] **Server-side: realtime client used when HTTP would suffice?** Default to `createHttpClient()` for publishing, token generation, history (see Section 2)
 - [ ] **Connection cleanup on unmount/exit?** Call `realtime.close()` (see Section 6)
 - [ ] **Reimplementing built-in behavior?** Don't add custom debounce for typing indicators, custom throttling for cursors, or custom conflict resolution for LiveObjects (see Section 10)
-- [ ] **AI Transport: channel rule enabled?** The namespace needs `mutableMessages`, or streaming fails with error `93002` (see Section 3)
+- [ ] **AI Transport: channel rule enabled?** A rule for `<namespace>:*` (e.g. `conversations:*`) needs `mutableMessages`, or streaming fails with error `93002` (see Section 3)
 
 ---
 
@@ -242,7 +242,7 @@ try {
 
 The transport doesn't keep the conversation for you: the agent hydrates it from your own store, and clients render what they receive through `transport.subscribe()`. Verify the API against the [transport reference](https://ably.com/docs/ai-transport/api/javascript/transport/transport?source=using-ably).
 
-**AI Transport requires a channel rule.** Every namespace used with AI Transport needs the *Message annotations, updates, deletes, and appends* rule (`mutableMessages: true`) — streaming appends tokens to one message, and appends are rejected with error `93002` without it. This is the single most common AI Transport failure, and it surfaces only on the first append, so the symptom is an assistant message that is empty or holds just the first token. Enable it in the dashboard, or run `ably apps rules create "conversations" --mutable-messages`. See [channel rules](https://ably.com/docs/ai-transport/setup/channel-rules?source=using-ably).
+**AI Transport requires a channel rule.** Every namespace used with AI Transport needs the *Message annotations, updates, deletes, and appends* rule (`mutableMessages: true`) — streaming appends tokens to one message, and appends are rejected with error `93002` without it. This is the single most common AI Transport failure, and it surfaces only on the first append, so the symptom is an assistant message that is empty or holds just the first token. Enable it in the dashboard, or run `ably apps rules create "conversations:*" --mutable-messages`; the `:*` is what makes the rule cover the `conversations:{conversationId}` channels. See [channel rules](https://ably.com/docs/ai-transport/setup/channel-rules?source=using-ably).
 
 ---
 
@@ -341,7 +341,7 @@ events:{eventType}           # Event streaming
 conversations:{conversationId}  # AI Transport conversations
 ```
 
-Rules and capabilities match the namespace literally up to the first colon, so `conversation` (singular) does not match `conversations:*`. Pick one spelling and use it in the channel name, the channel rule, and the token capability.
+Channel rules are match expressions: `conversations:*` matches `conversations:abc` but not `conversations`, and a bare `conversations` matches only the channel named `conversations`. Names match literally, so `conversation:abc` (singular) does not match `conversations:*`. Pick one spelling and use it in the channel name, the channel rule, and the token capability.
 
 ---
 
