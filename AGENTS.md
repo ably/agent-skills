@@ -20,7 +20,7 @@ Cursor, GitHub Copilot, and other compatible agents.
 | `using-ably` | Curated knowledge + code generation: product selection, SDK architecture, auth, channel design, live doc verification, post-generation checks | Any Ably-related work (always-on) |
 | `debugging-with-ably-cli` | Diagnostic decision trees, CLI capabilities, connection/channel state reference, environment-specific gotchas | Diagnosing Ably issues — messages not arriving, auth errors, connection failures, presence problems |
 
-**`using-ably`** is the primary skill — it provides the domain knowledge agents get wrong (product selection, JWT auth, Chat attach lifecycle, React client creation, etc.) and enforces fetching current docs from `ably.com/llms.txt` before generating code, with a post-generation checklist to catch common mistakes.
+**`using-ably`** is the primary skill — it provides the domain knowledge agents get wrong (product selection, JWT auth, Chat attach lifecycle, React client creation, etc.) and enforces fetching current docs from `ably.com/docs/llms.txt` before generating code, with a post-generation checklist to catch common mistakes.
 
 **`debugging-with-ably-cli`** is the diagnostic skill — it teaches agents what's possible with the Ably CLI and when to use each capability for observing, simulating, and managing Ably resources during debugging.
 
@@ -40,11 +40,11 @@ Skills use a three-tier loading model to minimize context window usage:
 
 1. **Metadata** (~100 tokens) — `name` and `description` from SKILL.md frontmatter. Always loaded for all installed skills. The `description` is the trigger mechanism.
 2. **Body** (<5k tokens) — The markdown body of SKILL.md. Loaded only when the skill triggers.
-3. **External docs** — Fetched from `ably.com/llms.txt` at runtime. Provides current API references that can't be baked into the skill body.
+3. **External docs** — Fetched from `ably.com/docs/llms.txt` at runtime. Provides current API references that can't be baked into the skill body.
 
 ## Key Design Principles
 
-1. **Docs-first** — Code-generation skills fetch `https://ably.com/llms.txt` as their primary source. Web search supplements when needed. Non-code-generation skills (e.g., debugging) may rely on other sources like CLI help and error reference pages.
+1. **Docs-first** — Code-generation skills fetch `https://ably.com/docs/llms.txt` as their primary source. Web search supplements when needed. Non-code-generation skills (e.g., debugging) may rely on other sources like CLI help and error reference pages.
 2. **Product-first rule** — Never build custom infrastructure when an Ably product handles it natively.
 3. **Focus on what LLMs can't know** — Skills provide channel layout patterns, common gotchas, and design guidance — not product docs the agent can fetch itself.
 4. **Graceful degradation** — If `llms.txt` is unavailable, skills fall back to web search or browsing `ably.com/docs` directly.

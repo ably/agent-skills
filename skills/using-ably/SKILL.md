@@ -8,7 +8,7 @@ description: >
   rules, authentication (JWT, token auth, authUrl), channel design, React
   integration, and critical mistakes like missing Chat attach(), client-side API
   key exposure, and creating Ably clients inside components. Fetches current docs from
-  ably.com/llms.txt before generating code. Not for general WebSocket or non-Ably
+  ably.com/docs/llms.txt before generating code. Not for general WebSocket or non-Ably
   realtime libraries.
 license: Apache-2.0
 metadata:
@@ -25,7 +25,7 @@ Ably is realtime infrastructure — the same way you wouldn't build your own dat
 
 ## Documentation
 
-Always check the official docs at [ably.com/docs](https://ably.com/docs?source=using-ably) for current API references. For LLM-optimized documentation, use [ably.com/llms.txt](https://ably.com/llms.txt?source=using-ably). The guidance below covers architectural decisions and common mistakes that documentation alone doesn't prevent.
+Always check the official docs at [ably.com/docs](https://ably.com/docs?source=using-ably) for current API references. For LLM-optimized documentation, use [ably.com/docs/llms.txt](https://ably.com/docs/llms.txt?source=using-ably). The guidance below covers architectural decisions and common mistakes that documentation alone doesn't prevent.
 
 ---
 
@@ -37,7 +37,7 @@ Always check the official docs at [ably.com/docs](https://ably.com/docs?source=u
 
 Before generating code for any Ably feature:
 
-1. Fetch `https://ably.com/llms.txt?source=using-ably` to get the documentation URL index
+1. Fetch `https://ably.com/docs/llms.txt?source=using-ably` to get the documentation URL index
 2. Fetch the relevant product and platform documentation pages
 3. Verify method names, parameters, return types, and package versions against the fetched docs
 4. If a feature or method doesn't appear in the docs, it probably doesn't exist — don't fabricate it

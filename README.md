@@ -60,7 +60,7 @@ Skills fetch Ably documentation via `WebFetch`. To avoid repeated permission pro
 
 ## How It Works
 
-The skill provides curated knowledge — architectural decisions, SDK patterns, auth, and common mistakes that documentation alone doesn't prevent. Every claim is verified against current Ably docs. Directs agents to fetch `ably.com/llms.txt` before writing code.
+The skill provides curated knowledge — architectural decisions, SDK patterns, auth, and common mistakes that documentation alone doesn't prevent. Every claim is verified against current Ably docs. Directs agents to fetch `ably.com/docs/llms.txt` before writing code.
 
 ## License
 
