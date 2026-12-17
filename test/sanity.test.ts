@@ -134,12 +134,12 @@ describe("skill files", () => {
 			});
 
 			if (SKILLS_REQUIRING_LLMS_TXT.includes(skillName)) {
-				it("should reference ably.com/llms.txt in SKILL.md", () => {
+				it("should reference ably.com/docs/llms.txt in SKILL.md", () => {
 					const content = readFileSync(
 						join(skillDir, "SKILL.md"),
 						"utf-8",
 					);
-					expect(content).toContain("ably.com/llms.txt");
+					expect(content).toContain("ably.com/docs/llms.txt");
 				});
 			}
 		});
